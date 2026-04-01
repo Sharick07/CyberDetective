@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Custom Cyber Colors */
+  --color-cyber-bg: #0a0a0c;
+  --color-cyber-panel: #12121a;
+  --color-cyber-primary: #00f2ff; /* Cyan */
+  --color-cyber-secondary: #ff9d00; /* Amber */
+  --color-cyber-accent: #ff00ff; /* Magenta */
+  --color-cyber-success: #10b981; /* Emerald */
+  --color-cyber-danger: #ef4444; /* Ruby */
+  --color-cyber-text: #e2e2e2;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-cyber-text font-mono;
+    cursor: crosshair;
+  }
+
+  /* Retro terminal glow effect */
+  #root {
+    text-shadow: 0 0 2px rgba(0, 242, 255, 0.1);
+  }
+
+  /* Scanline animation */
+  body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    z-index: 9999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .cyber-panel {
+    @apply border border-white/10 bg-cyber-panel/80 backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.5)];
+  }
+  
+  .cyber-button {
+    @apply border border-cyber-primary/30 px-4 py-2 uppercase tracking-widest text-xs font-bold transition-all duration-200 hover:bg-cyber-primary hover:text-black hover:shadow-[0_0_10px_rgba(0,242,255,0.5)];
+  }
+
+  .cyber-button-secondary {
+    @apply border border-cyber-secondary/30 px-4 py-2 uppercase tracking-widest text-xs font-bold transition-all duration-200 hover:bg-cyber-secondary hover:text-black hover:shadow-[0_0_10px_rgba(255,157,0,0.5)];
+  }
+
+  .cyber-input {
+    @apply bg-black/50 border border-white/10 px-3 py-2 text-sm focus:outline-none focus:border-cyber-primary/50;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-cyber-primary/20 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyber-primary/50;
+  }
+}
